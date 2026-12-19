@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="sheet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded squircle tile -->
+  <rect x="64" y="64" width="896" height="896" rx="200" ry="200" fill="url(#bg)"/>
+  <!-- Back stacked page -->
+  <rect x="304" y="192" width="448" height="608" rx="44" ry="44" fill="#334155"/>
+  <!-- Front document sheet with folded corner -->
+  <path d="M272 224 C272 197.49 293.49 176 320 176 L588 176 L736 324 L736 784 C736 810.51 714.51 832 688 832 L320 832 C293.49 832 272 810.51 272 784 Z" fill="url(#sheet)"/>
+  <!-- Folded corner triangle -->
+  <path d="M588 176 L588 284 C588 306.09 605.91 324 628 324 L736 324 Z" fill="#CBD5E1"/>
+  <!-- Red PDF badge bar -->
+  <rect x="224" y="544" width="384" height="148" rx="32" ry="32" fill="url(#accent)"/>
+  <!-- Stylized geometric PDF glyph bars inside badge (P D F) -->
+  <!-- P -->
+  <path d="M286 584 L286 654 L306 654 L306 630 L328 630 C346 630 356 620 356 607 C356 594 346 584 328 584 Z M306 600 L326 600 C333 600 337 603 337 607 C337 611 333 614 326 614 L306 614 Z" fill="#FFFFFF"/>
+  <!-- D -->
+  <path d="M380 584 L380 654 L416 654 C440 654 454 640 454 619 C454 598 440 584 416 584 Z M400 600 L415 600 C428 600 435 607 435 619 C435 631 428 638 415 638 L400 638 Z" fill="#FFFFFF"/>
+  <!-- F -->
+  <path d="M478 584 L478 654 L498 654 L498 628 L536 628 L536 612 L498 612 L498 600 L542 600 L542 584 Z" fill="#FFFFFF"/>
+  <!-- Document content lines -->
+  <rect x="336" y="292" width="196" height="28" rx="14" ry="14" fill="#94A3B8"/>
+  <rect x="336" y="352" width="328" height="24" rx="12" ry="12" fill="#CBD5E1"/>
+  <rect x="336" y="404" width="296" height="24" rx="12" ry="12" fill="#CBD5E1"/>
+  <rect x="336" y="456" width="248" height="24" rx="12" ry="12" fill="#CBD5E1"/>
+  <!-- Subtle magnifying glass / preview indicator at bottom-right -->
+  <circle cx="672" cy="720" r="64" fill="#2563EB"/>
+  <circle cx="666" cy="714" r="24" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+  <path d="M684 732 L706 754" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+</svg>

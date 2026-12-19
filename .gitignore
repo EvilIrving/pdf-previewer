@@ -1,0 +1,46 @@
+# NSGo build outputs, caches & installers
+dist/
+.nsgo/
+*.app
+*.app/
+*.dmg
+*.exe
+*.exe~
+*.msi
+*.deb
+*.AppImage
+*.pkg.tar.gz
+*.zip
+
+# Go build, test & coverage artifacts
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.txt
+coverage.html
+
+# Secrets, local env & signing credentials
+.env
+.env.*
+!.env.example
+*.local
+*.p12
+*.pfx
+*.pem
+*.key
+AuthKey*
+/apple secret/
+
+# Logs, web tool caches, IDE & OS files
+logs/
+*.log
+.wrangler/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
