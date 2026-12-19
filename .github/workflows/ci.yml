@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: nsgo-dev/setup-nsgo@v1
+        with:
+          version: go.mod
+
+      - name: Run unit & headless tests with race detector
+        env:
+          GOWORK: "off"
+        run: go test -race ./...
+
+      - name: NSGo project check
+        env:
+          GOWORK: "off"
+        run: go tool nsgo check
+
+      - name: NSGo test suite
+        env:
+          GOWORK: "off"
+        run: go tool nsgo test ./...
+
+      - name: Verify CLI PDF rasterization
+        env:
+          GOWORK: "off"
+        run: |
+          go run . -info internal/pdfdoc/testdata/sample.pdf -json
+          go run . -render internal/pdfdoc/testdata/sample.pdf -page 1 -dpi 96 -out /tmp/ci-page1.png
+          test -s /tmp/ci-page1.png

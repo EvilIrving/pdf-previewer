@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: nsgo-dev/setup-nsgo@v1
+        with:
+          version: go.mod
+          fetch: macos_arm64,macos_x64,windows_x64,windows_arm64,linux_x64,linux_arm64
+
+      - name: Run verification suite
+        env:
+          GOWORK: "off"
+        run: |
+          go test -race ./...
+          go tool nsgo check
+          go tool nsgo test ./...
+
+      - name: Build cross-platform desktop releases
+        env:
+          GOWORK: "off"
+        run: go tool nsgo build -release
+
+      - name: Upload GitHub Release assets
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/releases/*

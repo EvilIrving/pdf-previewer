@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Previewer — Calm Offline Desktop PDF Reader</title>
+  <meta name="description" content="A lightweight, offline desktop PDF reader for macOS, Windows, and Linux. Open whole folders of PDFs, browse chapter outlines, fit pages automatically, and keep reading right where you left off.">
+  <meta name="theme-color" content="#f7f4ee">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="canonical" href="https://evilirving.github.io/pdf-previewer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF Previewer — Calm Offline Desktop PDF Reader">
+  <meta property="og:description" content="Open folders of PDFs as a collapsible file tree, navigate real chapter outlines, fit pages cleanly, and save reading progress locally on macOS, Windows, and Linux.">
+  <meta property="og:url" content="https://evilirving.github.io/pdf-previewer/">
+  <meta property="og:image" content="https://evilirving.github.io/pdf-previewer/assets/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PDF Previewer — Calm Offline Desktop PDF Reader">
+  <meta name="twitter:description" content="Lightweight offline desktop PDF reader for folders of PDFs on macOS, Windows, and Linux.">
+  <meta name="twitter:image" content="https://evilirving.github.io/pdf-previewer/assets/banner.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PDF Previewer",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS, Windows, Linux",
+    "description": "A calm, lightweight, offline desktop PDF reader for macOS, Windows, and Linux. Open folders of PDFs as a collapsible file tree, browse chapter outlines, fit pages automatically, and remember your reading position locally.",
+    "url": "https://evilirving.github.io/pdf-previewer/",
+    "downloadUrl": "https://github.com/EvilIrving/pdf-previewer/releases/latest",
+    "image": "https://evilirving.github.io/pdf-previewer/assets/banner.png",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img class="brand-icon" src="assets/icon.png" alt="" width="28" height="28">
+        <span>PDF Previewer</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#features" data-en="Features" data-zh="功能">Features</a></li>
+          <li><a href="#shortcuts" data-en="Shortcuts" data-zh="快捷键">Shortcuts</a></li>
+          <li><a href="#download" data-en="Download" data-zh="下载">Download</a></li>
+          <li><a href="privacy.html" data-en="Privacy" data-zh="隐私">Privacy</a></li>
+        </ul>
+        <div class="header-controls">
+          <button type="button" class="pill-btn" id="lang-toggle" aria-label="Switch language">中文</button>
+          <button type="button" class="pill-btn" id="theme-toggle" aria-label="Toggle color theme" data-en="Dark" data-zh="深色">Dark</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow" data-en="Offline Desktop PDF Reader" data-zh="本地离线 PDF 阅读器">Offline Desktop PDF Reader</p>
+        <h1 class="hero-title" data-en="Read folders of PDFs without the clutter." data-zh="安静翻阅整文件夹的 PDF。">Read folders of PDFs without the clutter.</h1>
+        <p class="hero-lead" data-en="Open an entire directory as a collapsible file tree, browse real chapter outlines, fit standard and long-page PDFs cleanly to your screen, and pick up right where you left off. Completely local on macOS, Windows, and Linux." data-zh="打开整个目录即可在侧栏折叠浏览全部 PDF，查看真实章节目录，自动适配普通页与单页长图，并记住每份文件的阅读进度。支持 macOS、Windows 与 Linux，全程离线运行。">Open an entire directory as a collapsible file tree, browse real chapter outlines, fit standard and long-page PDFs cleanly to your screen, and pick up right where you left off. Completely local on macOS, Windows, and Linux.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/EvilIrving/pdf-previewer/releases/latest" data-en="Download Latest Release" data-zh="下载最新版本">Download Latest Release</a>
+          <a class="btn btn-secondary" href="https://github.com/EvilIrving/pdf-previewer" data-en="Source on GitHub" data-zh="查看 GitHub 源码">Source on GitHub</a>
+        </div>
+
+        <ul class="meta-strip">
+          <li data-en="macOS · Windows · Linux" data-zh="macOS · Windows · Linux">macOS · Windows · Linux</li>
+          <li data-en="No account or server" data-zh="免账号 · 无服务器">No account or server</li>
+          <li data-en="English & 简体中文" data-zh="简体中文与英文界面">English &amp; 简体中文</li>
+          <li data-en="MIT Open Source" data-zh="MIT 开源协议">MIT Open Source</li>
+        </ul>
+
+        <figure class="banner-plate">
+          <img src="assets/banner.png" alt="PDF Previewer — Lightweight local PDF reader for macOS, Windows, and Linux" width="1280" height="640">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label" data-en="Designed for Reading" data-zh="专注阅读本身">Designed for Reading</p>
+          <h2 class="section-title" data-en="Built for people who keep folders of books, papers, and manuals." data-zh="为习惯用文件夹整理书籍、论文与手册的读者而做。">Built for people who keep folders of books, papers, and manuals.</h2>
+          <p class="section-desc" data-en="No cloud library sync, no popups, and no browser tabs slowing down your desk. Open a folder and read." data-zh="没有云端同步弹窗，也不必在浏览器标签页之间来回翻找。打开文件夹就可以直接看。">No cloud library sync, no popups, and no browser tabs slowing down your desk. Open a folder and read.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-item">
+            <span class="feature-num">01</span>
+            <h3 data-en="Folder Tree & Instant Filter" data-zh="文件夹目录树与即时过滤">Folder Tree &amp; Instant Filter</h3>
+            <p data-en="Point PDF Previewer at any directory to browse nested subfolders of PDFs in a collapsible sidebar. Type a few letters to filter filenames immediately." data-zh="选择任意目录即可在可折叠侧栏中列出所有子文件夹里的 PDF，输入关键词按文件名即时过滤。">Point PDF Previewer at any directory to browse nested subfolders of PDFs in a collapsible sidebar. Type a few letters to filter filenames immediately.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-num">02</span>
+            <h3 data-en="Real PDF Chapter Outlines" data-zh="真实 PDF 章节目录">Real PDF Chapter Outlines</h3>
+            <p data-en="Switch the sidebar to Outline to inspect embedded PDF bookmarks and nested sections. Click any heading to jump straight to that page." data-zh="在侧栏切换到文档目录，查看 PDF 内嵌的多级书签结构，点击章节标题直接跳到对应页码。">Switch the sidebar to Outline to inspect embedded PDF bookmarks and nested sections. Click any heading to jump straight to that page.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-num">03</span>
+            <h3 data-en="Crisp On-Demand Pages" data-zh="即开即看的清晰页面">Crisp On-Demand Pages</h3>
+            <p data-en="Pages render sharply at your display resolution as you read, while quietly preparing the next page ahead so large books open quickly without stalling." data-zh="翻到哪页就按屏幕分辨率清晰显示哪页，同时提前准备好下一页，几百页的文档打开也不会卡顿。">Pages render sharply at your display resolution as you read, while quietly preparing the next page ahead so large books open quickly without stalling.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-num">04</span>
+            <h3 data-en="Auto-Fit & 50%–200% Zoom" data-zh="自适应缩放与 50%–200% 调节">Auto-Fit &amp; 50%–200% Zoom</h3>
+            <p data-en="Standard multi-page PDFs open fitted to the page, while long single-page PDFs switch automatically to fit width. Fine-tune zoom from 50% to 200% anytime." data-zh="普通多页文档自动按适应页面显示，单页长图 PDF 自动切换为适应宽度，同时支持 50% 到 200% 自由缩放。">Standard multi-page PDFs open fitted to the page, while long single-page PDFs switch automatically to fit width. Fine-tune zoom from 50% to 200% anytime.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-num">05</span>
+            <h3 data-en="Saved Reading Progress" data-zh="自动记住阅读进度">Saved Reading Progress</h3>
+            <p data-en="Reopen the app to land on your last folder, document, page number, and zoom level. Each file keeps its own place on disk automatically." data-zh="重新打开应用时会自动恢复上次浏览的文件夹、当前文件、页码与缩放比例，每份文件各自记录进度。">Reopen the app to land on your last folder, document, page number, and zoom level. Each file keeps its own place on disk automatically.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-num">06</span>
+            <h3 data-en="Dark Mode & Bilingual Interface" data-zh="深色模式与中英文界面">Dark Mode &amp; Bilingual Interface</h3>
+            <p data-en="Switch between light and dark appearance or English and Simplified Chinese right from the toolbar, with native system menus and full keyboard controls." data-zh="可在工具栏直接切换深浅色主题与简体中文、英文界面，并配有系统菜单栏与完整的键盘快捷键。">Switch between light and dark appearance or English and Simplified Chinese right from the toolbar, with native system menus and full keyboard controls.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label" data-en="Keyboard First" data-zh="键盘操作">Keyboard First</p>
+          <h2 class="section-title" data-en="Move through pages and folders without leaving the keyboard." data-zh="不用离开键盘就能翻页、缩放与切换文件。">Move through pages and folders without leaving the keyboard.</h2>
+        </div>
+
+        <div class="table-card">
+          <table class="shortcuts-table">
+            <thead>
+              <tr>
+                <th scope="col" data-en="Shortcut" data-zh="快捷键">Shortcut</th>
+                <th scope="col" data-en="Action" data-zh="功能">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="key-combo">
+                    <kbd>Cmd</kbd><span class="key-sep">+</span><kbd>O</kbd>
+                    <span class="key-sep">/</span>
+                    <kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>O</kbd>
+                  </span>
+                </td>
+                <td data-en="Open folder" data-zh="打开文件夹">Open folder</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="key-combo">
+                    <kbd>Cmd</kbd><span class="key-sep">+</span><kbd>Shift</kbd><span class="key-sep">+</span><kbd>O</kbd>
+                    <span class="key-sep">/</span>
+                    <kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>Shift</kbd><span class="key-sep">+</span><kbd>O</kbd>
+                  </span>
+                </td>
+                <td data-en="Open PDF file(s)" data-zh="打开 PDF 文件">Open PDF file(s)</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="key-combo">
+                    <kbd>+</kbd>
+                    <span class="key-sep">/</span>
+                    <kbd>=</kbd>
+                  </span>
+                </td>
+                <td data-en="Zoom in (+10%)" data-zh="放大（+10%）">Zoom in (+10%)</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="key-combo"><kbd>-</kbd></span>
+                </td>
+                <td data-en="Zoom out (-10%)" data-zh="缩小（-10%）">Zoom out (-10%)</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="key-combo">
+                    <kbd>Cmd</kbd><span class="key-sep">+</span><kbd>0</kbd>
+                    <span class="key-sep">/</span>
+                    <kbd>Ctrl</kbd><span class="key-sep">+</span><kbd>0</kbd>
+                  </span>
+                </td>
+                <td data-en="Reset zoom to 100%" data-zh="重置缩放至 100%">Reset zoom to 100%</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="key-combo">
+                    <kbd>Alt</kbd><span class="key-sep">+</span><kbd>←</kbd>
+                    <span class="key-sep">/</span>
+                    <kbd>Alt</kbd><span class="key-sep">+</span><kbd>→</kbd>
+                  </span>
+                </td>
+                <td data-en="Previous / next PDF file" data-zh="切换上一个 / 下一个 PDF 文件">Previous / next PDF file</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="key-combo">
+                    <kbd>←</kbd><span class="key-sep">/</span><kbd>→</kbd>
+                    <span class="key-sep" data-en="or" data-zh="或">or</span>
+                    <kbd>PageUp</kbd><span class="key-sep">/</span><kbd>PageDown</kbd>
+                  </span>
+                </td>
+                <td data-en="Previous / next page" data-zh="上一页 / 下一页">Previous / next page</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label" data-en="Download" data-zh="下载安装">Download</p>
+          <h2 class="section-title" data-en="Available for macOS, Windows, and Linux." data-zh="提供 macOS、Windows 与 Linux 桌面版。">Available for macOS, Windows, and Linux.</h2>
+          <p class="section-desc" data-en="Free and open source under the MIT License. All desktop builds are published directly on GitHub Releases." data-zh="基于 MIT 协议免费开源，各平台安装包统一发布在 GitHub Releases。">Free and open source under the MIT License. All desktop builds are published directly on GitHub Releases.</p>
+        </div>
+
+        <div class="download-grid">
+          <article class="platform-card">
+            <div>
+              <h3 class="platform-name">macOS</h3>
+              <p class="platform-arch">Apple Silicon (arm64) &amp; Intel (x64)</p>
+              <p class="platform-note" data-en="Native desktop app with menu bar support, Finder file opening, and high-DPI display rendering." data-zh="原生桌面应用，支持系统菜单栏、访达直接打开以及高清屏清晰显示。">Native desktop app with menu bar support, Finder file opening, and high-DPI display rendering.</p>
+            </div>
+            <a class="btn btn-primary" href="https://github.com/EvilIrving/pdf-previewer/releases/latest" data-en="Download for macOS" data-zh="下载 macOS 版">Download for macOS</a>
+          </article>
+
+          <article class="platform-card">
+            <div>
+              <h3 class="platform-name">Windows</h3>
+              <p class="platform-arch">x64 &amp; ARM64</p>
+              <p class="platform-note" data-en="Self-contained desktop app that opens folders of PDFs locally with zero background services." data-zh="独立桌面应用，直接打开本地 PDF 文件夹，不驻留后台服务。">Self-contained desktop app that opens folders of PDFs locally with zero background services.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/EvilIrving/pdf-previewer/releases/latest" data-en="Download for Windows" data-zh="下载 Windows 版">Download for Windows</a>
+          </article>
+
+          <article class="platform-card">
+            <div>
+              <h3 class="platform-name">Linux</h3>
+              <p class="platform-arch">x64 &amp; ARM64</p>
+              <p class="platform-note" data-en="Desktop reader and command-line flags for inspecting outlines or exporting pages to PNG." data-zh="包含桌面阅读界面，并支持通过命令行查看章节目录或导出指定页为 PNG。">Desktop reader and command-line flags for inspecting outlines or exporting pages to PNG.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/EvilIrving/pdf-previewer/releases/latest" data-en="Download for Linux" data-zh="下载 Linux 版">Download for Linux</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="privacy-callout">
+          <h2 data-en="Your PDFs never leave your computer." data-zh="你的 PDF 始终只留在你的电脑上。">Your PDFs never leave your computer.</h2>
+          <p data-en="PDF Previewer works completely offline. It never uploads documents, never requires an account, and sends zero analytics or crash telemetry. Reading progress is written only to a local file on your own machine." data-zh="PDF Previewer 完全离线工作，不上传任何文档，不需要登录账号，也不收集任何使用统计。阅读进度只会保存在你本机的本地文件中。">PDF Previewer works completely offline. It never uploads documents, never requires an account, and sends zero analytics or crash telemetry. Reading progress is written only to a local file on your own machine.</p>
+          <p><a href="privacy.html" data-en="Read the Privacy Policy" data-zh="阅读隐私说明">Read the Privacy Policy</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>PDF Previewer · MIT License</span>
+      <div class="footer-links">
+        <a href="privacy.html" data-en="Privacy" data-zh="隐私说明">Privacy</a>
+        <a href="https://github.com/EvilIrving/pdf-previewer/releases/latest" data-en="Releases" data-zh="版本下载">Releases</a>
+        <a href="https://github.com/EvilIrving/pdf-previewer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var langBtn = document.getElementById("lang-toggle");
+      var themeBtn = document.getElementById("theme-toggle");
+      var metaDesc = document.querySelector('meta[name="description"]');
+
+      var titles = {
+        en: "PDF Previewer — Calm Offline Desktop PDF Reader",
+        zh: "PDF Previewer — 安静轻快的本地离线 PDF 阅读器"
+      };
+      var descriptions = {
+        en: "A lightweight, offline desktop PDF reader for macOS, Windows, and Linux. Open whole folders of PDFs, browse chapter outlines, fit pages automatically, and keep reading right where you left off.",
+        zh: "安静轻快的本地离线 PDF 阅读器，支持 macOS、Windows 与 Linux。打开整文件夹 PDF、浏览章节目录、自动适应页面与宽度，并在本地记住阅读进度。"
+      };
+
+      function getSaved(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function setSaved(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      function resolveInitialLang() {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get("lang");
+        if (q === "zh" || q === "en") return q;
+        var saved = getSaved("pdf-previewer-lang");
+        if (saved === "zh" || saved === "en") return saved;
+        if (navigator.language && navigator.language.toLowerCase().indexOf("zh") === 0) {
+          return "zh";
+        }
+        return "en";
+      }
+
+      function isDarkActive() {
+        var explicit = root.getAttribute("data-theme");
+        if (explicit === "dark") return true;
+        if (explicit === "light") return false;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+
+      function syncThemeLabel(lang) {
+        var dark = isDarkActive();
+        if (lang === "zh") {
+          themeBtn.textContent = dark ? "浅色" : "深色";
+        } else {
+          themeBtn.textContent = dark ? "Light" : "Dark";
+        }
+      }
+
+      function applyLang(lang) {
+        root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+        document.title = titles[lang];
+        if (metaDesc) metaDesc.setAttribute("content", descriptions[lang]);
+        var nodes = document.querySelectorAll("[data-en][data-zh]");
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          if (el === themeBtn) continue;
+          el.textContent = lang === "zh" ? el.getAttribute("data-zh") : el.getAttribute("data-en");
+        }
+        langBtn.textContent = lang === "zh" ? "EN" : "中文";
+        syncThemeLabel(lang);
+      }
+
+      var savedTheme = getSaved("pdf-previewer-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        root.setAttribute("data-theme", savedTheme);
+      }
+
+      var currentLang = resolveInitialLang();
+      applyLang(currentLang);
+
+      langBtn.addEventListener("click", function () {
+        currentLang = currentLang === "zh" ? "en" : "zh";
+        setSaved("pdf-previewer-lang", currentLang);
+        applyLang(currentLang);
+      });
+
+      themeBtn.addEventListener("click", function () {
+        var next = isDarkActive() ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        setSaved("pdf-previewer-theme", next);
+        syncThemeLabel(currentLang);
+      });
+    })();
+  </script>
+</body>
+</html>
