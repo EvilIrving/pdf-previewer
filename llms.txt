@@ -1,0 +1,35 @@
+# PDF Previewer
+
+> Native cross-platform desktop PDF reader built in pure Go with NSGo v0.7.0, nsgo-ui, and go-pdfium/webassembly (zero CGO).
+
+## Docs
+
+- [README.md](README.md): User-facing overview, features, keyboard shortcuts, CLI usage, and source-run instructions (English)
+- [README.zh-CN.md](README.zh-CN.md): User-facing overview and usage guide in Simplified Chinese
+- [ARCHITECTURE.md](ARCHITECTURE.md): Layer architecture, threading model, WASM rendering pipeline, agent-ready surface, and contributor build commands
+- [AGENTS.md](AGENTS.md): Documentation map, engineering invariants, and verification commands for coding agents (`CLAUDE.md` symlinks here)
+- [CHANGELOG.md](CHANGELOG.md): Release history
+
+## Website & Workflows
+
+- `website/index.html`: Official bilingual (English / Simplified Chinese) static product website
+- `website/privacy.html`: Local-first privacy policy page
+- `website/styles.css`: Self-contained editorial stylesheet (zero external CDN dependencies)
+- `.github/workflows/ci.yml`: Unit, race, `nsgo check`, `nsgo test`, and CLI rasterization verification
+- `.github/workflows/release.yml`: Cross-platform desktop release workflow
+- `.github/workflows/pages.yml`: GitHub Pages deployment workflow for `website/`
+
+## Key Source Files
+
+- `main.go`: CLI flags (`-info`, `-render`, `-version`) and NSGo desktop bootstrap (`nsgo.Run`)
+- `nsgo.yaml`: NSGo v0.7.0 project manifest (macOS, Windows, Linux arm64/x64 targets)
+- `internal/pdfdoc/engine.go`: Lazy PDFium WebAssembly pool, document inspection, outline extraction, and RGBA page rasterization
+- `internal/pdfdoc/cache.go`: Bounded LRU bitmap cache
+- `internal/pdfdoc/fit.go`: Auto-fit detection (FitPage vs FitWidth), zoom clamping (50%–200%), and Retina DPI calculation
+- `internal/pdfdoc/tree.go`: Recursive PDF folder scanner and tree filter
+- `internal/pdfdoc/state.go`: Atomic `~/.pdf-previewer/state.json` reading progress persistence
+- `internal/uiapp/app.go`: Root desktop shell, `agent.Bridge`, MCP registration, shortcuts, and menus
+- `internal/uiapp/controller.go`: Reactive NSGo signal controller and async render pipeline
+- `internal/uiapp/sidebar.go`: File tree and PDF outline tabs (`pkg/tabs`)
+- `internal/uiapp/toolbar.go`: Navigation, page jump, zoom slider, fit toggle, language, and dark mode switch
+- `internal/uiapp/viewport.go`: High-DPI rendered page viewport (`core.ImageSource{Pixels, Frozen, Version, Size}`)
